@@ -1,0 +1,830 @@
+{
+  "name": "AI Agent Idea - Lead Agent (Landing Page)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-agent-idea",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c06daddc-f3f8-45ff-a1b0-3ec223c4d230",
+      "name": "Lead Form Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "a5abfc9f-b88f-482c-8a2e-22fcbbd08e8f"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2dda604-8674-4992-ae9e-42695b0f20d2",
+              "name": "brand",
+              "value": "AgentCraft Studio",
+              "type": "string"
+            },
+            {
+              "id": "ec81e4ea-ada7-418f-9be0-99b049638633",
+              "name": "owner_name",
+              "value": "Sowmya",
+              "type": "string"
+            },
+            {
+              "id": "6b5ed2d0-ee56-4d8d-b85b-e518e44f0d82",
+              "name": "owner_email",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "c194abbf-a569-4c85-8981-317e2a9e4d72",
+              "name": "booking_link",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "b463c1cc-5ee7-4b7a-9848-dc8dac13f854",
+              "name": "whatsapp_link",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "22b791fd-68e6-47b8-b300-5137750c3325",
+      "name": "Settings (edit me)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "27fb232a-2e78-40d4-8a34-0d762f0547c0",
+              "name": "lead_id",
+              "value": "={{ 'LEAD-' + $now.toFormat('yyyyMMdd-HHmmssSSS') }}",
+              "type": "string"
+            },
+            {
+              "id": "82c2809a-1ed2-4e98-b937-f18a17369c44",
+              "name": "submitted_at",
+              "value": "={{ $now.toFormat('dd LLL yyyy, hh:mm a') }}",
+              "type": "string"
+            },
+            {
+              "id": "803b0b0e-a01f-471b-8ed3-1fbb13e489a5",
+              "name": "name",
+              "value": "={{ ($('Lead Form Webhook').item.json.body.name || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "46765337-5d66-4476-a606-37bbe9559b4d",
+              "name": "contact",
+              "value": "={{ ($('Lead Form Webhook').item.json.body.contact || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "07e43168-438a-4528-9f66-2b6cbbc8d8ad",
+              "name": "is_email",
+              "value": "={{ /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(($('Lead Form Webhook').item.json.body.contact || '').trim()) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "4e3c3240-1d07-43c9-80d9-671a1a75ed47",
+              "name": "business",
+              "value": "={{ ($('Lead Form Webhook').item.json.body.business || 'Not shared').trim() || 'Not shared' }}",
+              "type": "string"
+            },
+            {
+              "id": "a209984c-306e-4cfd-8069-0eb495fb8a5f",
+              "name": "industry",
+              "value": "={{ $('Lead Form Webhook').item.json.body.industry || 'Other' }}",
+              "type": "string"
+            },
+            {
+              "id": "6592464e-83bb-4b7d-8544-9358d5be1b6a",
+              "name": "interests",
+              "value": "={{ [].concat($('Lead Form Webhook').item.json.body.interests || []).join(', ') || 'Not selected' }}",
+              "type": "string"
+            },
+            {
+              "id": "225321bd-cb90-4086-aa41-bdfbeff598e1",
+              "name": "message",
+              "value": "={{ ($('Lead Form Webhook').item.json.body.message || 'No message').trim() || 'No message' }}",
+              "type": "string"
+            },
+            {
+              "id": "40b024e0-83a7-45a1-bca1-f05b2281d0a1",
+              "name": "brand",
+              "value": "={{ $json.brand }}",
+              "type": "string"
+            },
+            {
+              "id": "d30f4b8f-a977-4778-8429-5722b7c6b229",
+              "name": "owner_name",
+              "value": "={{ $json.owner_name }}",
+              "type": "string"
+            },
+            {
+              "id": "2be6df43-fa94-425b-af28-9b10b3c14da3",
+              "name": "owner_email",
+              "value": "={{ $json.owner_email }}",
+              "type": "string"
+            },
+            {
+              "id": "e208a7bf-39e6-4807-baec-ce400a6a0fe9",
+              "name": "booking_link",
+              "value": "={{ $json.booking_link }}",
+              "type": "string"
+            },
+            {
+              "id": "fa0b977e-a445-445e-9e63-541b8a56f41a",
+              "name": "whatsapp_link",
+              "value": "={{ $json.whatsapp_link }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "24461a71-40f9-49c6-b7d2-81c314fa2cc2",
+      "name": "Clean Lead Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=New website lead:\n- Name: {{ $json.name }}\n- Business: {{ $json.business }}\n- Industry: {{ $json.industry }}\n- Agents they are interested in: {{ $json.interests }}\n- What takes most of their time today: {{ $json.message }}\n\nRespond in the required JSON format.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are the AI consultant for {{ $json.brand }}, a studio run by {{ $json.owner_name }} that builds AI agents (with tools like n8n) for small and large businesses.\n\nA potential client has filled in the contact form on the website. Your job:\n1. Understand their business and their biggest time-waster.\n2. Suggest exactly 3 practical AI agent ideas tailored to THIS business. Each idea must be specific to their industry (for example, a bakery gets a WhatsApp cake order agent, not a generic chatbot). Keep the language simple, no jargon.\n3. Score the lead:\n   - \"Hot\": clear problem, clear business, sounds ready to act soon.\n   - \"Warm\": real business and interest, but vague need or no urgency.\n   - \"Cold\": very little information, a student or test entry, or no real business need.\n4. Write a short, warm, personalised email to the lead in HTML. Use only <p>, <ul>, <li>, <b> and <a> tags. Greet them by first name, mention their business, list the 3 ideas with the time each could save, and invite them to a free 20-minute call.{{ $json.booking_link ? ' They can book it here: ' + $json.booking_link + '.' : ' Ask them to simply reply to this email with a good time for a call.' }}{{ $json.whatsapp_link ? ' They can also message on WhatsApp: ' + $json.whatsapp_link + '.' : '' }} Do not include any other links. Sign off as {{ $json.owner_name }}, {{ $json.brand }}. Keep it under 180 words.\n5. Write a one-line alert for {{ $json.owner_name }} explaining why this lead matters and the best next step.\n\nNever invent prices, guarantees or statistics. Estimate time saved as a modest range such as \"3 to 5 hours a week\"."
+        }
+      },
+      "id": "efa177d5-67f6-4fba-9a0b-325df575238d",
+      "name": "AI Agent Idea Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6.1-terra"
+        },
+        "options": {
+          "temperature": 0.6
+        }
+      },
+      "id": "fa02ff69-497a-4db1-a18f-5536a5ebfa03",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        600,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"lead_score\": \"Hot\",\n  \"score_reason\": \"Bakery owner losing hours to repeated WhatsApp order questions and wants help now.\",\n  \"business_summary\": \"Home bakery taking custom cake orders mainly through WhatsApp.\",\n  \"agent_ideas\": [\n    {\n      \"name\": \"WhatsApp Cake Order Agent\",\n      \"what_it_does\": \"Answers menu and price questions, takes custom cake orders and confirms pickup times.\",\n      \"time_saved\": \"5 to 8 hours a week\"\n    },\n    {\n      \"name\": \"Pickup Reminder Agent\",\n      \"what_it_does\": \"Sends order-ready and pickup reminders so fewer orders are missed.\",\n      \"time_saved\": \"1 to 2 hours a week\"\n    },\n    {\n      \"name\": \"Review Request Agent\",\n      \"what_it_does\": \"Asks happy customers for a Google review a day after pickup.\",\n      \"time_saved\": \"1 hour a week\"\n    }\n  ],\n  \"email_subject\": \"3 AI agent ideas for Sweet Crumbs Bakery\",\n  \"email_html\": \"<p>Hi Priya,</p><p>Thank you for reaching out...</p>\",\n  \"owner_alert\": \"Hot bakery lead: drowning in WhatsApp orders. Offer the order agent on a call this week.\"\n}"
+      },
+      "id": "85574160-f132-4d79-b158-1ea228783855",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        820,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c339aa50-f3ef-4459-b6ad-bf2a5ba7a8ee",
+              "name": "lead_id",
+              "value": "={{ $('Clean Lead Data').item.json.lead_id }}",
+              "type": "string"
+            },
+            {
+              "id": "32153b85-218c-4ee0-8dfa-d599dfa2a347",
+              "name": "submitted_at",
+              "value": "={{ $('Clean Lead Data').item.json.submitted_at }}",
+              "type": "string"
+            },
+            {
+              "id": "a1e41f4f-cc91-4bc6-9dd8-054d8c6d1863",
+              "name": "name",
+              "value": "={{ $('Clean Lead Data').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "c46b21eb-8941-4293-b6d7-8fb2391d35bf",
+              "name": "contact",
+              "value": "={{ $('Clean Lead Data').item.json.contact }}",
+              "type": "string"
+            },
+            {
+              "id": "7bf0b804-94d2-4f53-8b71-e707574f1b41",
+              "name": "is_email",
+              "value": "={{ $('Clean Lead Data').item.json.is_email }}",
+              "type": "boolean"
+            },
+            {
+              "id": "b36ccd64-24f3-4a7f-ab4c-323791c03c29",
+              "name": "business",
+              "value": "={{ $('Clean Lead Data').item.json.business }}",
+              "type": "string"
+            },
+            {
+              "id": "0cf1eb01-3caa-4eaa-a6be-03c3e1895959",
+              "name": "industry",
+              "value": "={{ $('Clean Lead Data').item.json.industry }}",
+              "type": "string"
+            },
+            {
+              "id": "f6629010-d100-49bd-9e23-08ca65dc8581",
+              "name": "interests",
+              "value": "={{ $('Clean Lead Data').item.json.interests }}",
+              "type": "string"
+            },
+            {
+              "id": "ff06040e-f114-437a-a235-b562f55f07a1",
+              "name": "message",
+              "value": "={{ $('Clean Lead Data').item.json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "6540ef1f-28a3-469b-a8ec-38cce145a464",
+              "name": "owner_name",
+              "value": "={{ $('Clean Lead Data').item.json.owner_name }}",
+              "type": "string"
+            },
+            {
+              "id": "7b86f48f-b1e0-46db-a90c-8e09e1128f88",
+              "name": "owner_email",
+              "value": "={{ $('Clean Lead Data').item.json.owner_email }}",
+              "type": "string"
+            },
+            {
+              "id": "63906300-6d9d-479b-a12d-b79e93033b45",
+              "name": "brand",
+              "value": "={{ $('Clean Lead Data').item.json.brand }}",
+              "type": "string"
+            },
+            {
+              "id": "0fc10576-0a87-4104-a084-0540eb714f19",
+              "name": "lead_score",
+              "value": "={{ $json.output.lead_score }}",
+              "type": "string"
+            },
+            {
+              "id": "b14bba37-ebf0-4e50-9419-17f26d70e734",
+              "name": "score_reason",
+              "value": "={{ $json.output.score_reason }}",
+              "type": "string"
+            },
+            {
+              "id": "7349f3cf-e03c-491b-9e8f-b166b286f190",
+              "name": "business_summary",
+              "value": "={{ $json.output.business_summary }}",
+              "type": "string"
+            },
+            {
+              "id": "579892c4-cff6-4375-82d6-a5016870ef7e",
+              "name": "agent_ideas",
+              "value": "={{ $json.output.agent_ideas }}",
+              "type": "array"
+            },
+            {
+              "id": "375acfe5-5101-4340-9562-c16cc335e95b",
+              "name": "ideas_text",
+              "value": "={{ $json.output.agent_ideas.map((i, n) => (n + 1) + '. ' + i.name + ': ' + i.what_it_does + ' (' + i.time_saved + ')').join('\\n') }}",
+              "type": "string"
+            },
+            {
+              "id": "7c60441a-9871-4477-9b8f-728e3580aba7",
+              "name": "email_subject",
+              "value": "={{ $json.output.email_subject }}",
+              "type": "string"
+            },
+            {
+              "id": "906033c1-7b3b-4fd9-ba65-fc41b55b45b7",
+              "name": "email_html",
+              "value": "={{ $json.output.email_html }}",
+              "type": "string"
+            },
+            {
+              "id": "3281f71a-e728-4aa8-9ea2-e452ce4d256f",
+              "name": "owner_alert",
+              "value": "={{ $json.output.owner_alert }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8fe9dedf-08ed-45df-b67e-899fe556c466",
+      "name": "Prepare Lead Record",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'ok', lead_id: $json.lead_id, business_summary: $json.business_summary, agent_ideas: $json.agent_ideas, email_sent: $json.is_email } }}",
+        "options": {}
+      },
+      "id": "33f13a01-2fd7-4d26-b6ef-c466023861ba",
+      "name": "Send Ideas Back to Website",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $json.lead_id }}",
+            "Submitted At": "={{ $json.submitted_at }}",
+            "Name": "={{ $json.name }}",
+            "Contact": "={{ $json.contact }}",
+            "Business": "={{ $json.business }}",
+            "Industry": "={{ $json.industry }}",
+            "Interests": "={{ $json.interests }}",
+            "Message": "={{ $json.message }}",
+            "Lead Score": "={{ $json.lead_score }}",
+            "Score Reason": "={{ $json.score_reason }}",
+            "AI Agent Ideas": "={{ $json.ideas_text }}",
+            "Status": "New"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact",
+              "displayName": "Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business",
+              "displayName": "Business",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Interests",
+              "displayName": "Interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score Reason",
+              "displayName": "Score Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Agent Ideas",
+              "displayName": "AI Agent Ideas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9cdb918b-1098-4b21-92e6-ffe3b121433d",
+      "name": "Save Lead to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8a61e63a-99ee-452d-8cea-2175b098ae30",
+              "leftValue": "={{ $('Prepare Lead Record').item.json.is_email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "9fdea7b7-5c1f-431c-bc8f-5a13e31ef793",
+      "name": "Has Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1660,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fd937edb-e1cb-44df-8a8b-af199dad62a3",
+              "leftValue": "={{ $('Prepare Lead Record').item.json.lead_score }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "6e1568fa-886c-463a-a315-90d2de45bc61",
+              "leftValue": "={{ $('Prepare Lead Record').item.json.lead_score }}",
+              "rightValue": "Warm",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "384da6e6-9de1-4a26-8223-48aa365d22a8",
+      "name": "Is Hot or Warm Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1660,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Prepare Lead Record').item.json.contact }}",
+        "subject": "={{ $('Prepare Lead Record').item.json.email_subject }}",
+        "emailType": "html",
+        "message": "={{ $('Prepare Lead Record').item.json.email_html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Prepare Lead Record').item.json.owner_name }} | {{ $('Prepare Lead Record').item.json.brand }}"
+        }
+      },
+      "id": "951b3a8a-f6a9-4cb3-a051-50357610869c",
+      "name": "Email Ideas to Lead",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1900,
+        160
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Prepare Lead Record').item.json.owner_email }}",
+        "subject": "=New {{ $('Prepare Lead Record').item.json.lead_score }} lead: {{ $('Prepare Lead Record').item.json.name }} ({{ $('Prepare Lead Record').item.json.industry }})",
+        "emailType": "html",
+        "message": "=<h2>{{ $('Prepare Lead Record').item.json.lead_score === 'Hot' ? '🔥' : '🌤️' }} New {{ $('Prepare Lead Record').item.json.lead_score }} lead: {{ $('Prepare Lead Record').item.json.name }}</h2><p><b>{{ $('Prepare Lead Record').item.json.owner_alert }}</b></p><p><b>Business:</b> {{ $('Prepare Lead Record').item.json.business }} ({{ $('Prepare Lead Record').item.json.industry }})<br><b>Contact:</b> {{ $('Prepare Lead Record').item.json.contact }}<br><b>Interested in:</b> {{ $('Prepare Lead Record').item.json.interests }}<br><b>Their message:</b> {{ $('Prepare Lead Record').item.json.message }}<br><b>Why this score:</b> {{ $('Prepare Lead Record').item.json.score_reason }}</p><p><b>AI agent ideas sent:</b><br>{{ $('Prepare Lead Record').item.json.ideas_text.replace(/\\n/g, '<br>') }}</p><p>Lead ID: {{ $('Prepare Lead Record').item.json.lead_id }} · {{ $('Prepare Lead Record').item.json.submitted_at }}</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "f5031ebd-7962-46fd-938f-8b3c51381700",
+      "name": "Alert Owner",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1900,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🤖 AI Agent Idea: Lead Agent\nThe landing page form posts here. The agent writes 3 tailored AI agent ideas, scores the lead, replies to the website, saves the lead, emails the ideas and alerts you.\n\n**Setup**\n1. Edit **Settings (edit me)**\n2. Add OpenAI, Google Sheets and Gmail credentials\n3. Paste your Google Sheet URL in **Save Lead to Google Sheet**\n4. Activate the workflow and copy the **Production URL** of the webhook into Streamlit secrets",
+        "height": 300,
+        "width": 680,
+        "color": 7
+      },
+      "id": "52c7c728-7af5-45ca-99b3-48f6f2beec37",
+      "name": "Note: Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 🧠 The agent\nSystem prompt = consultant persona + scoring rules.\nOutput parser forces clean JSON: score, 3 ideas, email, alert.",
+        "height": 150,
+        "width": 360,
+        "color": 6
+      },
+      "id": "1c63a2fc-3a1e-4824-8376-58b8191d8b72",
+      "name": "Note: AI brain",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### ⚡ Actions\nReply to website first (fast), then save, email the lead (only if they gave an email) and alert you for Hot or Warm leads.",
+        "height": 140,
+        "width": 420,
+        "color": 4
+      },
+      "id": "e7cb5e79-f701-47b9-916e-76686b20114b",
+      "name": "Note: Actions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Lead Form Webhook": {
+      "main": [
+        [
+          {
+            "node": "Settings (edit me)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings (edit me)": {
+      "main": [
+        [
+          {
+            "node": "Clean Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Lead Data": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Idea Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Idea Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent Idea Generator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Idea Generator": {
+      "main": [
+        [
+          {
+            "node": "Prepare Lead Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Lead Record": {
+      "main": [
+        [
+          {
+            "node": "Send Ideas Back to Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Ideas Back to Website": {
+      "main": [
+        [
+          {
+            "node": "Save Lead to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Lead to Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Has Email?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is Hot or Warm Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Email?": {
+      "main": [
+        [
+          {
+            "node": "Email Ideas to Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Hot or Warm Lead?": {
+      "main": [
+        [
+          {
+            "node": "Alert Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
